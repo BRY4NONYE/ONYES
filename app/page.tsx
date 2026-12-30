@@ -1,6 +1,8 @@
 "use client";
 
 import { FormEvent, KeyboardEvent, useState } from "react";
+import AuthGate from "./auth-gate";
+import { getSupabaseBrowserClient } from "../lib/supabase/client";
 
 type Message = { role: "user" | "assistant"; content: string };
 
@@ -11,7 +13,7 @@ const suggestions = [
   { icon: "◎", title: "Explore an idea", prompt: "Help me plan a small technology startup from the beginning." }
 ];
 
-export default function Home() {
+function ChatWorkspace() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -27,9 +29,11 @@ export default function Home() {
     setLoading(true);
 
     try {
+      const supabase = getSupabaseBrowserClient();
+      const { data: sessionData } = await supabase!.auth.getSession();
       const response = await fetch("/api/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${sessionData.session?.access_token || ""}` },
         body: JSON.stringify({ messages: nextMessages })
       });
       const data = await response.json();
@@ -126,3 +130,5 @@ export default function Home() {
     </main>
   );
 }
+
+export default function Home() { return <AuthGate><ChatWorkspace /></AuthGate>; }
