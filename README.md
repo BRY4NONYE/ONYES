@@ -4,6 +4,10 @@
 
 ONYES is a web-based AI workspace. This repository contains the first working foundation: a responsive chat interface and a secure server-side connection to the Google Gemini API.
 
+## Product vision
+
+See [ROADMAP.md](./ROADMAP.md) for the expanded plan, including game creation, app and website building, charts, blueprints, voice and natural AI conversations. These are planned capabilities, not all available in the current prototype.
+
 ## Current features
 
 - Responsive dark-mode ONYES interface
