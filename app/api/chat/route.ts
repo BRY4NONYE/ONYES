@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { createClient } from "@supabase/supabase-js";
 
 export const runtime = "nodejs";
 
@@ -6,6 +7,17 @@ type ChatMessage = { role: "user" | "assistant"; content: string };
 
 export async function POST(request: NextRequest) {
   try {
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    const authorization = request.headers.get("authorization");
+    const accessToken = authorization?.startsWith("Bearer ") ? authorization.slice(7) : "";
+    if (!supabaseUrl || !supabaseAnonKey || !accessToken) {
+      return NextResponse.json({ error: "Please log in to use ONYES." }, { status: 401 });
+    }
+    const supabase = createClient(supabaseUrl, supabaseAnonKey, { auth: { persistSession: false, autoRefreshToken: false } });
+    const { data: { user }, error: authError } = await supabase.auth.getUser(accessToken);
+    if (authError || !user) return NextResponse.json({ error: "Your session is invalid or has expired. Please log in again." }, { status: 401 });
+
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
       return NextResponse.json(
