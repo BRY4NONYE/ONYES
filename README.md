@@ -8,6 +8,18 @@ ONYES is a web-based AI workspace. This repository contains the first working fo
 
 See [ROADMAP.md](./ROADMAP.md) for the expanded plan, including game creation, app and website building, charts, blueprints, voice and natural AI conversations. These are planned capabilities, not all available in the current prototype.
 
+## User accounts
+
+ONYES uses Supabase Authentication for email/password sign-up, login, email verification (when enabled in Supabase), and sign-out.
+
+1. Create a project at https://supabase.com/.
+2. In **Project Settings → API**, copy the Project URL and anon/public key.
+3. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to `.env.local` locally and to your hosting provider's environment variables in production.
+4. In **Authentication → URL Configuration**, set the Site URL to your deployed ONYES URL and add the required redirect URLs.
+5. In **Authentication → Providers → Email**, enable email sign-ups and email confirmation. Configure email delivery before public launch.
+
+The anon/public key is intended for browser use. Never expose a Supabase service-role key in frontend code. The chat API checks the signed-in user's access token. Authentication will remain unavailable until the Supabase settings are configured.
+
 ## Current features
 
 - Responsive dark-mode ONYES interface
