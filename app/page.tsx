@@ -92,17 +92,20 @@ function ChatWorkspace() {
         <div className="conversation-area">
           {messages.length === 0 ? (
             <div className="welcome">
-              <div className="orb-wrap"><div className="orb"><span>O</span></div><div className="orb-ring ring-one" /><div className="orb-ring ring-two" /></div>
-              <div className="eyebrow"><span /> YOUR AI WORKSPACE</div>
-              <h1>Ideas start here.<br /><span>Imagine what’s next.</span></h1>
-              <p className="welcome-copy">I’m ONYES, your AI assistant. Ask questions, explore ideas, learn something new or get help bringing a project to life.</p>
-              <div className="suggestion-grid">
-                {suggestions.map((item) => (
-                  <button className="suggestion" key={item.title} onClick={() => void sendMessage(item.prompt)}>
-                    <span className="suggestion-icon">{item.icon}</span><span><strong>{item.title}</strong><small>{item.prompt}</small></span><b>↗</b>
+              <div className="orb-wrap"><div className="orb"><span>O</span></div><div className="orb-ring ring-one" /><div className="orb-ring ring-two" /><div className="orb-spark spark-a" /><div className="orb-spark spark-b" /></div>
+              <div className="eyebrow"><span /> THE CREATION UNIVERSE</div>
+              <h1>Don't just ask AI.<br /><span>Make something real.</span></h1>
+              <p className="welcome-copy">One starting point for bold ideas. Think through a problem, shape a concept, or start building your next big thing with ONYES.</p>
+              <div className="launchpad-heading"><span>CHOOSE A STARTING POINT</span><small>YOUR IDEA. YOUR DIRECTION.</small></div>
+              <div className="launchpad-grid">
+                {launchpads.map((item) => (
+                  <button className="launchpad" key={item.number} onClick={() => void sendMessage(item.prompt)}>
+                    <div className="launchpad-top"><span className="launchpad-icon">{item.icon}</span><span className="launchpad-number">{item.number}</span></div>
+                    <strong>{item.title}</strong><small>{item.detail}</small><span className="launchpad-action">START A PROJECT <b>↗</b></span>
                   </button>
                 ))}
               </div>
+              <div className="signature-line"><span /> BUILT FOR THE CURIOUS. DESIGNED FOR THE DOERS. <span /></div>
             </div>
           ) : (
             <div className="messages">
