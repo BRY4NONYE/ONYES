@@ -6,11 +6,11 @@ import { getSupabaseBrowserClient } from "../lib/supabase/client";
 
 type Message = { role: "user" | "assistant"; content: string };
 
-const suggestions = [
-  { icon: "✦", title: "Explain something", prompt: "Explain how artificial intelligence works in simple terms." },
-  { icon: "⌘", title: "Write some code", prompt: "Help me build a simple responsive website. Explain each step." },
-  { icon: "✎", title: "Create something", prompt: "Give me five creative ideas for a technology project." },
-  { icon: "◎", title: "Explore an idea", prompt: "Help me plan a small technology startup from the beginning." }
+const launchpads = [
+  { number: "01", icon: "⌘", title: "Web & app lab", detail: "Turn a rough idea into a working code starting point.", prompt: "Help me design and code a polished website or app. Start by proposing the project structure and then build it step by step." },
+  { number: "02", icon: "▱", title: "Game forge", detail: "Prototype game worlds, mechanics and scripts.", prompt: "Help me prototype a game. Ask me for the game idea only if needed, then create a clear game design and starter code for Roblox Studio or Godot." },
+  { number: "03", icon: "◫", title: "Data canvas", detail: "Make sense of numbers with charts and insights.", prompt: "Help me turn my data into a clear chart. Ask me to paste or upload the data and recommend the right chart." },
+  { number: "04", icon: "⌁", title: "Blueprint desk", detail: "Map systems, spaces and technical concepts.", prompt: "Help me create a clear conceptual blueprint or system diagram. Explain assumptions and flag anything that needs professional review." }
 ];
 
 function ChatWorkspace() {
@@ -68,16 +68,16 @@ function ChatWorkspace() {
         <button className="new-chat" onClick={() => { setMessages([]); setError(""); }}>
           <span>＋</span> New conversation
         </button>
-        <div className="side-label">WORKSPACE</div>
+        <div className="side-label">THE ONYES UNIVERSE</div>
         <nav className="nav-list" aria-label="Main navigation">
-          <button className="nav-item active"><span>◈</span> AI Chat <span className="nav-dot" /></button>
-          <button className="nav-item" title="Image creation is planned for a future release"><span>▧</span> Image Studio <small>SOON</small></button>
-          <button className="nav-item" title="Video creation is planned for a future release"><span>▷</span> Video Studio <small>SOON</small></button>
-          <button className="nav-item" title="Voice features are planned for a future release"><span>◖</span> Voice <small>SOON</small></button>
-          <button className="nav-item" title="More tools are coming"><span>⌘</span> Developer <small>SOON</small></button>
+          <button className="nav-item active"><span>◈</span> Command centre <span className="nav-dot" /></button>
+          <button className="nav-item" title="Visual creation tools are planned"><span>✳</span> Visual lab <small>SOON</small></button>
+          <button className="nav-item" title="Motion tools are planned"><span>▷</span> Motion lab <small>SOON</small></button>
+          <button className="nav-item" title="Voice tools are planned"><span>◖</span> Voice link <small>SOON</small></button>
+          <button className="nav-item" title="Project tools are planned"><span>⌘</span> Project vault <small>SOON</small></button>
         </nav>
         <div className="sidebar-bottom">
-          <div className="status-card"><span className="status-light" /><div><strong>ONYES is getting started</strong><p>Your AI workspace, built to grow.</p></div></div>
+          <div className="status-card"><span className="status-light" /><div><strong>Creation universe online</strong><p>One place to think, design and build.</p></div></div>
           <div className="profile"><div className="avatar">O</div><div><strong>ONYES User</strong><p>Starter workspace</p></div><span className="more">···</span></div>
         </div>
       </aside>
@@ -85,8 +85,8 @@ function ChatWorkspace() {
       <section className="main-panel">
         <header className="topbar">
           <div className="mobile-brand"><span className="brand-mark">O</span> ONYES AI</div>
-          <div className="breadcrumb">Workspace <span>/</span> <strong>AI Chat</strong></div>
-          <div className="top-actions"><span className="model-pill"><i /> ONYES Assistant</span><span className="top-avatar">O</span></div>
+          <div className="breadcrumb">ONYES universe <span>/</span> <strong>Command centre</strong></div>
+          <div className="top-actions"><span className="model-pill"><i /> ONYES CORE · PREVIEW</span><span className="top-avatar">O</span></div>
         </header>
 
         <div className="conversation-area">
@@ -121,10 +121,10 @@ function ChatWorkspace() {
         <div className="composer-wrap">
           {error && <div className="error-message">{error}</div>}
           <form className="composer" onSubmit={handleSubmit}>
-            <textarea value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={handleKeyDown} placeholder="Message ONYES..." rows={1} aria-label="Message ONYES" />
-            <div className="composer-footer"><div className="composer-hint"><span>✧</span> AI can make mistakes. Check important information.</div><button className="send-button" type="submit" disabled={!input.trim() || loading} aria-label="Send message">{loading ? "…" : "↑"}</button></div>
+            <textarea value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={handleKeyDown} placeholder="Tell ONYES what you want to make, solve or explore..." rows={1} aria-label="Message ONYES" />
+            <div className="composer-footer"><div className="composer-hint"><span>✧</span> Think it. Shape it. Build it. · AI can make mistakes.</div><button className="send-button" type="submit" disabled={!input.trim() || loading} aria-label="Send message">{loading ? "…" : "↑"}</button></div>
           </form>
-          <p className="footer-note">ONYES AI · One AI. Endless Possibilities.</p>
+          <p className="footer-note">ONYES UNIVERSE · THINK / DESIGN / BUILD</p>
         </div>
       </section>
     </main>
